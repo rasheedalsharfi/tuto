@@ -4,6 +4,7 @@ import { AuthController } from './auth.controller';
 import { UsersModule } from '../users/users.module';
 import { JwtModule } from '@nestjs/jwt';
 import { JWT_SECRET } from '../configs/jwt-secret';
+import { AuthGuard } from './auth.guard';
 
 @Module({
   imports: [
@@ -17,8 +18,8 @@ import { JWT_SECRET } from '../configs/jwt-secret';
 
   controllers: [AuthController],
 
-  providers: [AuthService],
+  providers: [AuthService, AuthGuard],
 
-  exports: [AuthService],
+  exports: [AuthService, AuthGuard],
 })
 export class AuthModule {}
